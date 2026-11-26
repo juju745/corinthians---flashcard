@@ -3,72 +3,252 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flashcards - Corinthians</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Flashcards de Física</title>
+    <style>
+        :root {
+            --bg-color: #121214;
+            --card-bg-front: #1f1f23;
+            --card-bg-back: #29292e;
+            --text-color: #ffffff;
+            --accent-color: #8257e5;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        h1 {
+            margin-bottom: 5px;
+            font-size: 2rem;
+        }
+
+        .category-tag {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-color);
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        /* Estrutura do Flashcard com Efeito Flip 3D */
+        .flashcard-container {
+            width: 350px;
+            height: 220px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flashcard {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            border-radius: 12px;
+        }
+
+        /* Classe aplicada pelo JS para virar o card */
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid #323238;
+        }
+
+        .card-front {
+            background-color: var(--card-bg-front);
+        }
+
+        .card-back {
+            background-color: var(--card-bg-back);
+            transform: rotateY(180deg);
+            color: #e1e1e6;
+        }
+
+        .card-face h2 {
+            font-size: 1.3rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .tip {
+            font-size: 0.75rem;
+            color: #7c7c8a;
+            position: absolute;
+            bottom: 15px;
+        }
+
+        /* Controles de Navegação */
+        .controls {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: #9466ff;
+        }
+
+        button:disabled {
+            background-color: #323238;
+            color: #7c7c8a;
+            cursor: not-allowed;
+        }
+
+        #counter {
+            font-size: 0.9rem;
+            color: #7c7c8a;
+        }
+    </style>
 </head>
 <body>
 
-    <h1>Flashcards do Timão</h1>
-    <p class="subtitle">Teste seus conhecimentos sobre a história do Sport Club Corinthians Paulista</p>
+    <h1>Flashcards de Física</h1>
+    <div class="category-tag" id="category">Física</div>
 
-    <div class="container">
-        <!-- Carta 1 -->
-        <div class="flashcard" onclick="this.classList.toggle('flipped')">
-            <div class="card-inner">
-                <div class="card-front">
-                    <div class="card-header">Carta 01 / Fundação</div>
-                    <div class="card-image-container">
-                        <img src="https://static.corinthians.com.br/uploads/1573141718fcbfab2f4cda26061ed9e3ee96a4fd61.jpg" alt="Fundação do Corinthians">
-                    </div>
-                    <div class="card-content-front">
-                        <h3>Em que ano e por quem o Corinthians foi fundado?</h3>
-                    </div>
-                    <div class="tip">Clique para virar a carta</div>
-                </div>
-                <div class="card-back">
-                    <h4>Fundação do Clube</h4>
-                    <p>O Corinthians foi fundado em <strong>1º de setembro de 1910</strong> por um grupo de operários do bairro Bom Retiro, em São Paulo. Inspirado na turnê do clube inglês <em>Corinthian F.C.</em> pelo Brasil, nasceu com a essência popular que carrega até hoje.</p>
-                </div>
+    <div class="flashcard-container" onclick="flipCard()">
+        <div class="flashcard" id="card">
+            <!-- Frente do Card (Pergunta) -->
+            <div class="card-face card-front">
+                <h2 id="question">Carregando pergunta...</h2>
+                <div class="tip">Clique para ver a resposta</div>
             </div>
-        </div>
-
-        <!-- Carta 2 -->
-        <div class="flashcard" onclick="this.classList.toggle('flipped')">
-            <div class="card-inner">
-                <div class="card-front">
-                    <div class="card-header">Carta 02 / Conquistas</div>
-                    <div class="card-image-container">
-                        <img src="https://static.corinthians.com.br/uploads/1656613466c3d377d10b13f8b39bf1218a60fe77b1.jpg" alt="Libertadores 2012">
-                    </div>
-                    <div class="card-content-front">
-                        <h3>Quantos títulos da Libertadores o Corinthians possui e em que ano foi conquistado?</h3>
-                    </div>
-                    <div class="tip">Clique para virar a carta</div>
-                </div>
-                <div class="card-back">
-                    <h4>Glória Continental</h4>
-                    <p>O Corinthians possui <strong>1 título</strong> da Copa Libertadores da América, conquistado de forma invicta no ano de <strong>2012</strong>, superando o Boca Juniors na grande final no Estádio do Pacaembu.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Carta 3 -->
-        <div class="flashcard" onclick="this.classList.toggle('flipped')">
-            <div class="card-inner">
-                <div class="card-front">
-                    <div class="card-header">Carta 03 / Movimento Histórico</div>
-                    <div class="card-image-container">
-                        <img src="https://www.bbc.com/staticarchive/2fdbf9c5f783846cb0c5a084f182004de4935b1b.jpg" alt="Democracia Corinthiana">
-                    </div>
-                    <div class="card-content-front">
-                        <h3>O que foi a "Democracia Corinthiana" nos anos 1980?</h3>
-                    </div>
-                    <div class="tip">Clique para virar a carta</div>
-                </div>
-                <div class="card-back">
-                    <h4>Democracia Corinthiana</h4>
-                    <p>Foi um movimento político e esportivo liderado por ícones como <strong>Sócrates, Wladimir e Casagrande</strong>. Todas as decisões do clube eram votadas democraticamente por jogadores e funcionários, em plena ditadura militar.</p>
-                </div>
+            <!-- Verso do Card (Resposta) -->
+            <div class="card-face card-back">
+                <h2 id="answer">Carregando resposta...</h2>
+                <div class="tip">Clique para ver a pergunta</div>
             </div>
         </div>
     </div>
+
+    <div class="controls">
+        <button id="prevBtn" onclick="prevCard()">Anterior</button>
+        <span id="counter">0 / 0</span>
+        <button id="nextBtn" onclick="nextCard()">Próximo</button>
+    </div>
+
+    <script>
+        // Banco de dados dos Flashcards (3 novas áreas da Física)
+        const flashcards = [
+            {
+                category: "Óptica Geométrica",
+                question: "O que estabelece a Lei de Snell-Descartes na refração da luz?",
+                answer: "A relação entre os ângulos e os índices de refração dos meios: n₁ · sen(θ₁) = n₂ · sen(θ₂)"
+            },
+            {
+                category: "Óptica Geométrica",
+                question: "Como se comporta uma lente convergente para um objeto real posicionado além do centro de curvatura (2F)?",
+                answer: "Forma imagem real, invertida e menor entre o foco (F) e o anti-foco (2F)"
+            },
+            {
+                category: "Ondulatória",
+                question: "Qual é a relação fundamental entre velocidade de propagação (v), frequência (f) e comprimento de onda (λ)?",
+                answer: "A velocidade é o produto da frequência pelo comprimento de onda: v = λ · f"
+            },
+            {
+                category: "Ondulatória",
+                question: "O que ocorre no Efeito Doppler quando uma fonte sonora se aproxima de um observador em repouso?",
+                answer: "O comprimento de onda aparente diminui e a frequência percebida pelo observador aumenta (som mais agudo)"
+            },
+            {
+                category: "Física Moderna",
+                question: "O que demonstra o Efeito Fotoelétrico sobre a natureza da luz?",
+                answer: "Que a luz se comporta como pacotes discretos de energia (fótons), com energia E = h · f"
+            },
+            {
+                category: "Física Moderna",
+                question: "O que afirma o Princípio da Incerteza de Heisenberg na mecânica quântica?",
+                answer: "É impossível conhecer simultaneamente e com precisão arbitrária a posição e o momento linear de uma partícula"
+            }
+        ];
+
+        let currentIndex = 0;
+        const cardElement = document.getElementById('card');
+        const categoryElement = document.getElementById('category');
+        const questionElement = document.getElementById('question');
+        const answerElement = document.getElementById('answer');
+        const counterElement = document.getElementById('counter');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        // Função para atualizar o conteúdo do card na tela
+        function updateCard() {
+            // Remove a animação de virado antes de trocar o texto (para não dar spoiler)
+            cardElement.classList.remove('flipped');
+           
+            // Aguarda um pequeno momento para trocar o texto enquanto o card desvira
+            setTimeout(() => {
+                const currentData = flashcards[currentIndex];
+                categoryElement.innerText = currentData.category;
+                questionElement.innerText = currentData.question;
+                answerElement.innerText = currentData.answer;
+                counterElement.innerText = `${currentIndex + 1} / ${flashcards.length}`;
+               
+                // Gerencia o estado dos botões de navegação
+                prevBtn.disabled = currentIndex === 0;
+                nextBtn.disabled = currentIndex === flashcards.length - 1;
+            }, 150);
+        }
+
+        // Função para alternar entre frente e verso
+        function flipCard() {
+            cardElement.classList.toggle('flipped');
+        }
+
+        // Função para avançar o card
+        function nextCard() {
+            if (currentIndex < flashcards.length - 1) {
+                currentIndex++;
+                updateCard();
+            }
+        }
+
+        // Função para voltar o card
+        function prevCard() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateCard();
+            }
+        }
+
+        // Inicializa o primeiro card ao carregar a página
+        updateCard();
+    </script>
+</body>
+</html>
